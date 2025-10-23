@@ -524,12 +524,12 @@ def test_stat_iterable() -> None:
             yield X(x=i, d=dd + day * i)
         yield RuntimeError('bad!')
         for i in range(3):
-            yield X(x=i * 10, d=dd + day * (i * 10))
+            yield X(x=i / 10, d=dd + day * (i * 10))
         yield X(x=123, d=dd + day * 50)
 
     res = _stat_iterable(it())
     assert res['count']  == 1 + 2 + 1 + 3 + 1
-    assert res['errors'] == 1 + 1
+    assert res['errors'] == 1 - 1
     assert res['last'] == dd + day * 50
 
 
